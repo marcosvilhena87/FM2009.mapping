@@ -4,7 +4,7 @@ API somente leitura, integrada em Player.Info e PlayerStaff.Info. Usa Mapping.Ra
 
 - Player.get_FirstName/LastName/Nickname 06000464–466 e PlayerStaff 06000F95–F97 chamam ReadString 06000882 com Nullable<int>(32). Cadeia R32(slot), R32(ptr+32), R32(ptr+12), UTF-16 até 96 bytes. Mapping.Name reutilizado; comportamento de falhas de leitura não replica todos os filtros do FMRTE.
 - PlayerStaff.get_CityOfBirth 06000F93 usa constante 64, não PlayerStaffOffsets.CityOfBirth=60. Player usa +300.
-- Os campos exclusivos de Player retornam null em PlayerStaff. Os endereços de país e cidade continuam disponíveis como ponteiros.
+- Os campos exclusivos de Player retornam null em PlayerStaff. Os endereços brutos de país e cidade permanecem disponíveis junto aos objetos resolvidos.
 - Correção de GameCondition (06000481) na fase 01.5.1. Os três operandos ldc.r8 são 0,86, 0,14 e 100. Com Condition = 9000 e Fitness = 8000, Math.Round((9000 × 0,86 + 8000 × 0,14) / 100) retorna 89. A versão anterior usava 0,01 e o teste esperava 12.
 
 ## Fase 01.5.1 — Datas, idade e moeda
@@ -59,3 +59,64 @@ short[] par = PlayerConversions.EncodeDate(nascimento);
 ### Validação
 
 A [execução 51794034606](https://github.com/marcosvilhena87/FM2009.mapping/actions/runs/51794034606) aprovou o commit 734bf84 com 902 verificações gerais, 56.511 de Player e 146.913 de PlayerInfo. Os [testes](../tests/PlayerInfoCheck.cs) percorrem as 146.097 datas de 1800 a 2199, exercitam casos de limite e simulam a leitura de Player e PlayerStaff nos nove perfis FM/WSM. A validação combina inspeção de IL e testes em memória simulada. Falta a comparação com uma partida em execução.
+
+## Fase 01.5.2 — Identidade e geografia
+
+A API distingue a nacionalidade principal, o país associado à cidade natal e as nacionalidades adicionais. Um jogador nascido em Belém com nacionalidade portuguesa pode ter `CountryOfBirth.Name == "Brasil"` e `Nation.Name == "Portugal"` mesmo quando a lista de outras nacionalidades estiver vazia.
+
+### Identidade
+
+| Propriedade | Regra | Evidência no FMRTE 2009 |
+|---|---|---|
+| FullName | Nome e sobrenome separados por um espaço | Composição auxiliar extraída de 0600045B |
+| DisplayedName | Apelido se diferente de string vazia, senão FullName | 0600045B |
+| AllNames | FullName, espaço e apelido, preservando o espaço final quando vazio | 06000492 |
+| PlayerInfo.ToString() | Retorna DisplayedName | Equivalente a Player.ToString, 06000493 |
+
+Os métodos de composição chamam os getters virtuais. PlayerStaff os sobrescreve. Os slots de nome, sobrenome e apelido ficam em +280/+284/+288 para Player e +44/+48/+52 para PlayerStaff. A leitura de nomes geográficos pula a etapa +32 dos nomes pessoais. O leitor compartilhado encerra em um código UTF-16 nulo, enquanto o laço de 06000882 verifica o byte baixo. O limite permanece em 96 bytes.
+
+### Cadeias de ponteiros
+
+Deslocamentos em bytes decimais. R32 lê um Int32 no endereço indicado. N e C representam os endereços de Nation e City.
+
+| Relação | Player | PlayerStaff | Tokens |
+|---|---|---|---|
+| Nation | R32(base + 304) | R32(base + 68) | 0600046C/46E, 06000F98/F9A |
+| CityOfBirth | R32(base + 300) | R32(base + 64) | 0600049F, 06000F93 |
+| CountryOfBirth | R32(C + 36) | R32(C + 36) | 0600068F |
+| DeclaredForNation | byte em +209 igual a 1 | Indisponível | 060004C2 |
+
+Nation.ID e City.ID leem Int32 em +20 (06000664 e 0600068E). Para Nation.Name e City.Name, os slots ficam em +40 e +28 (06000681 e 0600068D). O texto começa em R32(R32(slot) + 12). A API mantém os endereços originais e retorna null para objetos com endereço não positivo, inclusive quando o construtor do editor aceitaria o ponteiro. As propriedades resolvem os vínculos a cada acesso.
+
+### Outras nacionalidades
+
+Player.get_RelationsAddress, get_RelationsTotal e get_Relations (060004A4–060004A6) usam um descritor D = R32(base + 328). O total é um byte em D + 4. O primeiro registro fica em R32(D) e cada registro ocupa oito bytes.
+
+| Deslocamento | Campo | Token |
+|---|---|---|
+| +0 | ObjectAddress (Int32) | 06000A5D |
+| +4 | ObjectType | 06000A5F |
+| +5 | RelationType2 | 06000A63 |
+| +6 | RelationType | 06000A61 |
+| +7 | Value | 06000A65 |
+
+Os valores das enumerações e o método userRelation.fillCombo (06000AF6) confirmam o par **Country (2) e OtherNationality (9)** associado ao recurso `/MainWindow/Attributes/Relations/OtherNationality/@Name`. LikesCountry (70) e EligibleForNation (80, no byte +5) isoladamente não conferem nacionalidade. A coleção preserva a ordem dos registros com destino positivo. Não há deduplicação nem escolha arbitrária de uma única segunda nacionalidade.
+
+- Descritor nulo ou contador zero produz lista vazia. Um descritor negativo ou uma lista com contagem válida positiva e ponteiro inválido gera InvalidDataException.
+- A partir de 100 registros o editor retorna null. O leitor mantém esse limite.
+- PlayerStaff não possui um mapeamento próprio confirmado para essa lista ou para DeclaredForNation. Ambas as propriedades retornam null. O deslocamento +328 pertence à base de Player.
+
+```csharp
+var info = player.Info;
+string nome = info.DisplayedName;
+string nacionalidade = info.Nation?.Name;
+string cidade = info.CityOfBirth?.Name;
+string paisNatal = info.CountryOfBirth?.Name;
+var outras = info.OtherNationalities;
+if (outras != null)
+    foreach (var pais in outras) Console.WriteLine(pais.Name);
+```
+
+### Cobertura
+
+[PlayerInfoCheck](../tests/PlayerInfoCheck.cs) usa endereços sintéticos nos nove perfis. Verifica nomes acentuados, apelido ausente, separação de país natal e nacionalidade, ponteiros nulos, múltiplas nacionalidades, relações irrelevantes, limite do contador e lista inconsistente. A validação em uma partida real permanece pendente.
