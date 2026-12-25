@@ -2,8 +2,7 @@ using System;
 
 namespace FM09
 {
-    // Read-only personal information. Raw monetary values and dates are
-    // deliberately exposed without guessing the game's conversion settings.
+    // Raw and converted views share the same read-only source.
     public sealed class PlayerInfo
     {
         readonly Mapping map;
@@ -25,10 +24,29 @@ namespace FM09
         public short[] JoinedCountryRaw { get { return player.Dual?null:(short[])Raw("JoinedCountry"); } }
         public int ValueRaw { get { return (int)Raw("Value"); } }
         public int AskValueRaw { get { return (int)Raw("AskValue"); } }
+        public DateTime Born { get { return PlayerConversions.DecodeDate(BornRaw); } }
+        public DateTime? JoinedClubDate { get { return player.Dual ? (DateTime?)null : PlayerConversions.DecodeDate(JoinedClubDateRaw); } }
+        public DateTime? JoinedCountry { get { return player.Dual ? (DateTime?)null : PlayerConversions.DecodeDate(JoinedCountryRaw); } }
+        public DateTime IngameDate
+        {
+            get
+            {
+                int address = map.Root("CurrentDateTime");
+                return PlayerConversions.DecodeDate(map.Short(address), map.Short(checked(address + 2)));
+            }
+        }
+        public int Age { get { return AgeOn(IngameDate); } }
+        public int AgeOn(DateTime date)
+        {
+            return player.Dual ? PlayerConversions.PlayerStaffAge(Born, date)
+                               : PlayerConversions.PlayerAge(Born, date);
+        }
+        public int Value(GameCurrency currency) { return PlayerConversions.ToDisplayCurrency(ValueRaw, currency); }
+        public int AskValue(GameCurrency currency) { return PlayerConversions.ToDisplayCurrency(AskValueRaw, currency); }
         public short Fitness { get { return (short)Raw("Fitness"); } }
         public short Condition { get { return (short)Raw("Condition"); } }
         public short Jadeness { get { return (short)Raw("Jadeness"); } }
-        public short? GameCondition { get { return player.Dual?(short?)null:(short)Math.Round((Condition*0.01+Fitness*0.14)/100.0); } }
+        public short? GameCondition { get { return player.Dual?(short?)null:(short)Math.Round((Condition*0.86+Fitness*0.14)/100.0); } }
         public byte Height { get { return (byte)Raw("Height"); } }
         public byte Weight { get { return (byte)Raw("Weight"); } }
         public byte Morale { get { return (byte)Raw("Morale"); } }
