@@ -1,0 +1,24 @@
+name: Player CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Mono
+        run: sudo apt-get update && sudo apt-get install -y mono-devel
+      - name: Regression tests
+        run: |
+          mcs -out:/tmp/FM09Check.exe src/*.cs tests/Check.cs
+          mono /tmp/FM09Check.exe
+      - name: Player API tests
+        if: success() || failure()
+        run: |
+          mcs -out:/tmp/FM09PlayerCheck.exe src/*.cs tests/PlayerCheck.cs tests/PlayerRunner.cs
+          mono /tmp/FM09PlayerCheck.exe
