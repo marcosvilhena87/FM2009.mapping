@@ -1,6 +1,6 @@
 # Football Manager 2009 — mapeamento de objetos
 
-[Arquitetura](ARQUITETURA.md) · [Inventário](docs/inventario.md) · [Auditoria](docs/auditoria.md) · [Leitor C#](src/Mapping.cs) · [Testes](tests/Check.cs)
+[Arquitetura](ARQUITETURA.md) · [Inventário](docs/inventario.md) · [Auditoria](docs/auditoria.md) · [Leitor C#](src/Mapping.cs) · [Testes](tests/Check.cs) · [Contratos de jogadores](docs/fase01-6-playercontract.md)
 
 ## Como escolher o perfil
 
