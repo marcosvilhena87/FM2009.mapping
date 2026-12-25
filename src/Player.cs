@@ -262,6 +262,7 @@ namespace FM09
         public uint UID { get { return map.Uid(BaseAddress,Dual); } }
         public short CA { get { return map.Ability(BaseAddress,Dual?"PlayerStaff":"Player"); } }
         public short PA { get { return map.Ability(BaseAddress,Dual?"PlayerStaff":"Player",true); } }
+        public PlayerInfo Info { get; private set; }
         public Attributes Attributes { get; private set; }
         public Positions Positions { get; private set; }
         public NewPositions NewPositions { get; private set; }
@@ -273,6 +274,7 @@ namespace FM09
             if(b<=0) throw new ArgumentOutOfRangeException("b");
             if(divisor!=1 && divisor!=5) throw new ArgumentOutOfRangeException("divisor");
             map=m; BaseAddress=b; Dual=dual; Divisor=divisor;
+            Info=new PlayerInfo(m,this);
             Func<int> a=()=>map.Skills(BaseAddress,Dual);
             Attributes=new Attributes(m,a,divisor);
             Positions=new Positions(m,a,1);
