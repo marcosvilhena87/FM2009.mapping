@@ -52,6 +52,92 @@ class PlayerInfoCheck
         Eq(true,overflow);
     }
 
+    static void PutName(Dictionary<int,byte> mem,int slot,int ptr,string name,bool personal=false)
+    {
+        Put(mem,slot,ptr);
+        if(personal) { Put(mem,ptr+32,ptr+64); ptr+=64; }
+        Put(mem,ptr+12,ptr+128);
+        int address=ptr+128;
+        foreach(char c in name+"\0") { Put(mem,address,c,2); address+=2; }
+    }
+
+    static void CheckIdentity(Dictionary<int,byte> mem,int b,bool dual,PlayerInfo info)
+    {
+        int first=b+(dual?44:280);
+        PutName(mem,first,20000,"João",true);
+        PutName(mem,first+4,21000,"Sá",true);
+        Put(mem,first+8,0);
+        Eq("João Sá",info.FullName);
+        Eq("João Sá ",info.AllNames);
+        Eq("João Sá",info.DisplayedName);
+        PutName(mem,first+8,22000,"Jô",true);
+        Eq("Jô",info.DisplayedName);
+        Eq("Jô",info.ToString());
+        Eq("João Sá Jô",info.AllNames);
+
+        int city=b+(dual?64:300), nation=b+(dual?68:304);
+        if(dual) Put(mem,b+60,99999);
+        Put(mem,city,30000);
+        Put(mem,nation,31000);
+        Put(mem,30020,17);
+        PutName(mem,30028,40000,"Belém");
+        Put(mem,30036,32000);
+        Put(mem,31020,21);
+        PutName(mem,31040,41000,"Portugal");
+        Put(mem,32020,22);
+        PutName(mem,32040,42000,"Brasil");
+        Eq(17,info.CityOfBirth.ID);
+        Eq("Belém",info.CityOfBirth.Name);
+        Eq(21,info.Nation.ID);
+        Eq("Portugal",info.Nation.Name);
+        Eq(22,info.CityOfBirth.Nation.ID);
+        Eq("Brasil",info.CountryOfBirth.Name);
+        Put(mem,30036,0);
+        Eq(null,info.CountryOfBirth);
+        Put(mem,nation,0);
+        Put(mem,city,0);
+        Eq(null,info.CityOfBirth);
+        Eq(null,info.CountryOfBirth);
+        Eq(null,info.Nation);
+
+        if(dual)
+        {
+            Eq(null,info.OtherNationalities);
+            Eq(null,info.DeclaredForNation);
+            return;
+        }
+        Put(mem,b+209,1,1); Eq(true,info.DeclaredForNation);
+        Put(mem,b+209,2,1); Eq(false,info.DeclaredForNation);
+        Put(mem,b+328,0);
+        Eq(0,info.OtherNationalities.Count);
+        Put(mem,b+328,50000);
+        Put(mem,50004,0,1);
+        Eq(0,info.OtherNationalities.Count);
+        Put(mem,50000,51000);
+        Put(mem,50004,5,1);
+        // Two valid countries, a preference, a person and a null target.
+        for(int i=0;i<5;i++)
+        {
+            int entry=51000+8*i;
+            Put(mem,entry,i==4?0:(i==0?32000:31000));
+            Put(mem,entry+4,i==2?3:2,1);
+            Put(mem,entry+5,i==1?80:0,1);
+            Put(mem,entry+6,i==1?70:9,1);
+        }
+        var others=info.OtherNationalities;
+        Eq(2,others.Count);
+        Eq("Brasil",others[0].Name);
+        Eq("Portugal",others[1].Name);
+        Put(mem,50004,100,1);
+        Eq(null,info.OtherNationalities);
+        Put(mem,50004,1,1);
+        Put(mem,50000,0);
+        bool invalid=false;
+        try { var ignored=info.OtherNationalities; }
+        catch(InvalidDataException) { invalid=true; }
+        Eq(true,invalid);
+    }
+
     public static void Run()
     {
         CheckConversions();
@@ -75,7 +161,7 @@ class PlayerInfoCheck
                     if(getter=="Value"||getter=="AskValue"||getter=="HairColour") prop+="Raw";
                     if(getter=="CityOfBirth") prop+="Address";
                     var pi=typeof(PlayerInfo).GetProperty(prop);
-                    if(pi==null) continue;
+                    if(pi==null || getter=="DeclaredForNation") continue; // checked as a flag below
                     int off; if(!int.TryParse(f[2],out off)) off=m.Offset(f[2]);
                     object expected;
                     switch(f[3]) {
@@ -119,6 +205,7 @@ class PlayerInfoCheck
                     Eq("Aé",typeof(PlayerInfo).GetProperty(name).GetValue(info,null));
                     Put(mem,slot,0); Eq("",typeof(PlayerInfo).GetProperty(name).GetValue(info,null));
                 }
+                CheckIdentity(mem,b,dual,info);
                 Put(mem,b+m.Offset(prefix+"Offsets.Condition"),9000,2);
                 Put(mem,b+m.Offset(prefix+"Offsets.Fitness"),8000,2);
                 Eq(dual?null:(object)(short)89,info.GameCondition);

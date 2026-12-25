@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace FM09
 {
@@ -17,8 +18,47 @@ namespace FM09
         public string FirstName { get { return map.Name(Slot("FirstName"),true); } }
         public string LastName { get { return map.Name(Slot("LastName"),true); } }
         public string Nickname { get { return map.Name(Slot("Nickname"),true); } }
+        public string FullName { get { return FirstName + " " + LastName; } }
+        public string AllNames { get { return FullName + " " + Nickname; } }
+        public string DisplayedName
+        {
+            get
+            {
+                string nickname = Nickname;
+                return nickname == "" ? FullName : nickname;
+            }
+        }
+        public override string ToString() { return DisplayedName; }
+
         public int NationAddress { get { return (int)Raw("NationAddress"); } }
         public int CityOfBirthAddress { get { return (int)Raw("CityOfBirth"); } }
+        public Nation Nation { get { return FM09.Nation.At(map, NationAddress); } }
+        public City CityOfBirth
+        {
+            get
+            {
+                int address = CityOfBirthAddress;
+                return address > 0 ? new City(map, address) : null;
+            }
+        }
+        public Nation CountryOfBirth
+        {
+            get
+            {
+                City city = CityOfBirth;
+                return city == null ? null : city.Nation;
+            }
+        }
+
+        // null means unsupported for PlayerStaff or outside the editor's list limit.
+        public IReadOnlyList<Nation> OtherNationalities
+        {
+            get { return player.Dual ? null : PlayerRelations.OtherNationalities(map, player.BaseAddress); }
+        }
+        public bool? DeclaredForNation
+        {
+            get { return player.Dual ? (bool?)null : (byte)Raw("DeclaredForNation") == 1; }
+        }
         public short[] BornRaw { get { return (short[])Raw("Born"); } }
         public short[] JoinedClubDateRaw { get { return player.Dual?null:(short[])Raw("JoinedClubDate"); } }
         public short[] JoinedCountryRaw { get { return player.Dual?null:(short[])Raw("JoinedCountry"); } }
