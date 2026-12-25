@@ -1,0 +1,514 @@
+token,getter,chamada,contexto_IL_anterior
+0x060001C8,Global.get_IngameDate,ProcessManager.ReadDateTime,nop GameVersion.CurrentDateTime MemoryAddressAttribute.get_Address
+0x060001C9,Global.get_ActiveObject,ProcessManager.ReadInt32,<>c__DisplayClass6..ctor stloc.0 nop ldloc.0 GameVersion.ActiveObject MemoryAddressAttribute.get_Address
+0x060001CA,Global.get_CurrentSaveGame,ProcessManager.ReadInt32,nop GameVersion.SaveGameOffset
+0x0600031E,FMGameData.get_CurrentSaveGame,ProcessManager.ReadInt32,nop GameVersion.SaveGameOffset
+0x0600032F,Contract.get_ClubPointer,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.ClubPointer add
+0x06000331,Contract.get_PersonPointer,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.PersonPointer add
+0x06000334,Contract.get_ContractExpiryDate,ProcessManager.ReadDateTime,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.ContractExpiresDays add
+0x06000336,Contract.get_ContractStarted,ProcessManager.ReadDateTime,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.ContractStarted add
+0x06000338,Contract.get_AppearanceBonus,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.AppearanceBonus add
+0x0600033A,Contract.get_GoalBonus,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.GoalBonus add
+0x0600033C,Contract.get_CleanSheetBonus,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.CleanSheetBonus add
+0x0600033E,Contract.get_WagePerWeek,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.Wages add
+0x06000340,Contract.get_ContractType,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.ContractType add
+0x06000342,Contract.get_TeamStatus,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.TeamStatus add
+0x06000344,Contract.get_TransferStatus,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.TransferStatus add
+0x06000346,Contract.get_AgreedPrice,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.AgreedPrice add
+0x06000348,Contract.get_Happiness,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.Happiness add
+0x0600034A,Contract.get_Unhappy,ProcessManager.ReadInt64,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.Unhappy add
+0x0600034C,Contract.get_SquadNumber,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.SquadNumber add
+0x0600034E,Contract.get_JobType,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ContractOffsets.JobType add
+0x06000457,Player.get_UID,ProcessManager.ReadUInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Id add
+0x06000458,Player.get_TeamAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.TeamAddress add
+0x0600045E,Player.get_FirstNameAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.FirstName add
+0x06000460,Player.get_LastNameAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.LastName add
+0x06000462,Player.get_NickNameAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Nickname add
+0x06000464,Player.get_FirstName,ProcessManager.ReadString,ldarg.0 BaseObject.MemoryAddress PlayerOffsets.FirstName add 32 .ctor
+0x06000465,Player.get_LastName,ProcessManager.ReadString,ldarg.0 BaseObject.MemoryAddress PlayerOffsets.LastName add 32 .ctor
+0x06000466,Player.get_Nickname,ProcessManager.ReadString,ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Nickname add 32 .ctor
+0x06000467,Player.get_InjuryAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.InjuryAddress add
+0x06000468,Player.get_IsInjured,ProcessManager.ReadByte,nop ldarg.0 Player.get_InjuryAddress PlayerOffsets.InjuryFromAddress add
+0x0600046A,Player.get_IsBanned,ProcessManager.ReadByte,nop ldarg.0 Player.get_InjuryAddress PlayerOffsets.BanFromAddress add
+0x0600046C,Player.get_NationAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Nationality add
+0x06000470,Player.get_CA,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Ca add
+0x06000472,Player.get_PA,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Pa add
+0x06000474,Player.get_Value,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Value add
+0x06000476,Player.get_AskValue,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.AskValue add
+0x06000478,Player.get_Born,ProcessManager.ReadDateTime,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.DateOfBirth add
+0x0600047A,Player.get_JoinedClubDate,ProcessManager.ReadDateTime,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.DateJoinedClub add
+0x0600047D,Player.get_Fitness,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Fitness add
+0x0600047F,Player.get_Condition,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Condition add
+0x06000482,Player.get_Jadeness,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Jadeness add
+0x06000484,Player.get_IntCaps,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.InternationalCaps add
+0x06000486,Player.get_IntGoals,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.InternationalGoals add
+0x06000488,Player.get_U21Caps,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.U21InternationalCaps add
+0x0600048A,Player.get_U21Goals,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.U21InternationalGoals add
+0x0600048C,Player.get_Height,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Height add
+0x0600048E,Player.get_Weight,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Weight add
+0x06000490,Player.get_Morale,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Morale add
+0x06000494,Player.get_WorldReputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.WorldReputation add
+0x06000496,Player.get_CurrentReputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.CurrentReputation add
+0x06000498,Player.get_HomeReputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.HomeReputation add
+0x0600049A,Player.get_ContractAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.ContractAddress add
+0x0600049E,Player.get_Contract,ProcessManager.ReadInt32,ceq stloc.2 ldloc.2 brtrue.s nop ldloc.0
+0x0600049F,Player.get_CityOfBirth,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.CityOfBirth add
+0x060004A1,Player.get_LoanContract,ProcessManager.ReadByte,ldarg.0 BaseObject.MemoryAddress PlayerOffsets.ContractAddress add 4 add
+0x060004A1,Player.get_LoanContract,ProcessManager.ReadInt32,ldloc.3 brtrue.s nop ldloc.0 4 add
+0x060004A2,Player.get_NumberOfContracts,ProcessManager.ReadByte,ldarg.0 BaseObject.MemoryAddress PlayerOffsets.ContractAddress add 4 add
+0x060004A4,Player.get_RelationsAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.RelationsAddress add
+0x060004A4,Player.get_RelationsAddress,ProcessManager.ReadInt32,BaseObject.MemoryAddress PlayerOffsets.RelationsAddress add ProcessManager.ReadInt32 stloc.0 ldloc.0
+0x060004A5,Player.get_RelationsTotal,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.RelationsAddress add
+0x060004A5,Player.get_RelationsTotal,ProcessManager.ReadByte,add ProcessManager.ReadInt32 stloc.0 ldloc.0 4 add
+0x060004A9,Player.get_AttributesAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.SkillsAddress add
+0x060004AA,Player.get_PersonalityAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 324 add
+0x060004B3,Player.get_PreferedMoves,ProcessManager.ReadInt64,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.PreferedMoves add
+0x060004B7,Player.get_ClausulesAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Clausules add
+0x060004B7,Player.get_ClausulesAddress,ProcessManager.ReadInt32,BaseObject.MemoryAddress PlayerOffsets.Clausules add ProcessManager.ReadInt32 stloc.0 ldloc.0
+0x060004B7,Player.get_ClausulesAddress,ProcessManager.ReadInt32,ldloc.0 ProcessManager.ReadInt32 88 add stloc.0 ldloc.0
+0x060004B8,Player.get_NumberOfClausules,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.Clausules add
+0x060004B8,Player.get_NumberOfClausules,ProcessManager.ReadInt32,BaseObject.MemoryAddress PlayerOffsets.Clausules add ProcessManager.ReadInt32 stloc.0 ldloc.0
+0x060004B8,Player.get_NumberOfClausules,ProcessManager.ReadByte,ldloc.0 ProcessManager.ReadInt32 92 add stloc.0 ldloc.0
+0x060004BB,Player.get_FutureContractAddress,ProcessManager.ReadInt32,ldarg.0 BaseObject.MemoryAddress PlayerOffsets.ContractAddress add 8 add
+0x060004BD,Player.get_FutureTransferStatus,ProcessManager.ReadByte,ldarg.0 BaseObject.MemoryAddress PlayerOffsets.ContractAddress add 20 add
+0x060004BF,Player.get_FutureContract,ProcessManager.ReadInt32,ldarg.0 BaseObject.MemoryAddress PlayerOffsets.ContractAddress add 12 add
+0x060004BF,Player.get_FutureContract,ProcessManager.ReadInt32,ceq stloc.2 ldloc.2 brtrue.s nop ldloc.0
+0x060004BF,Player.get_FutureContract,ProcessManager.ReadInt32,ldloc.0 ProcessManager.ReadInt32 stloc.0 ldloc.0 4 add
+0x060004BF,Player.get_FutureContract,ProcessManager.ReadInt32,ldarg.0 BaseObject.MemoryAddress PlayerOffsets.ContractAddress add 8 add
+0x060004BF,Player.get_FutureContract,ProcessManager.ReadInt32,ceq stloc.2 ldloc.2 brtrue.s nop ldloc.0
+0x060004BF,Player.get_FutureContract,ProcessManager.ReadInt32,ldloc.0 ProcessManager.ReadInt32 stloc.0 ldloc.0 4 add
+0x060004BF,Player.get_FutureContract,ProcessManager.ReadInt32,ldarg.0 BaseObject.MemoryAddress PlayerOffsets.ContractAddress add 16 add
+0x060004BF,Player.get_FutureContract,ProcessManager.ReadInt32,ceq stloc.2 ldloc.2 brtrue.s nop ldloc.0
+0x060004BF,Player.get_FutureContract,ProcessManager.ReadInt32,ldloc.0 ProcessManager.ReadInt32 stloc.0 ldloc.0 4 add
+0x060004C0,Player.get_PlayerSID,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.ContractId add
+0x060004C2,Player.get_DeclaredForNation,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 209 add
+0x060004C6,Player.get_InternationalRetirement,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 328 add
+0x060004C6,Player.get_InternationalRetirement,ProcessManager.ReadByte,add ProcessManager.ReadInt32 stloc.0 ldloc.0 4 add
+0x060004C8,Player.get_InternationalRetirementDateAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 44 add
+0x060004CB,Player.get_SkinColour,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.SkinColour add
+0x060004CD,Player.get_HairColour,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerOffsets.HairColour add
+0x060004CF,Player.get_Number,ProcessManager.ReadInt32,ldarg.0 BaseObject.MemoryAddress 328 add stloc.1 ldloc.1
+0x060004CF,Player.get_Number,ProcessManager.ReadByte,ldloc.1 ProcessManager.ReadInt32 stloc.1 ldloc.1 4 add
+0x060004CF,Player.get_Number,ProcessManager.ReadInt32,ldloc.1 4 add ProcessManager.ReadByte stloc.2 ldloc.1
+0x060004CF,Player.get_Number,ProcessManager.ReadInt32,8 ldloc.s mul add stloc.3 ldloc.3
+0x060004CF,Player.get_Number,ProcessManager.ReadSByte,ldloc.3 ProcessManager.ReadInt32 stloc.s ldloc.3 4 add
+0x060004CF,Player.get_Number,ProcessManager.ReadSByte,add ProcessManager.ReadSByte stloc.s ldloc.3 5 add
+0x060004CF,Player.get_Number,ProcessManager.ReadSByte,add ProcessManager.ReadSByte stloc.s ldloc.3 6 add
+0x060004CF,Player.get_Number,ProcessManager.ReadSByte,add ProcessManager.ReadSByte stloc.s ldloc.3 7 add
+0x060004D2,Player.get_JoinedCountry,ProcessManager.ReadDateTime,nop ldarg.0 BaseObject.MemoryAddress 452 add
+0x060004EC,Retire.get_PlayerSID,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress
+0x060004EE,Retire.get_Date,ProcessManager.ReadDateTime,nop ldarg.0 BaseObject.MemoryAddress 12 add
+0x06000603,Staff.get_FirstNameAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.FirstName add
+0x06000605,Staff.get_LastNameAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.LastName add
+0x06000607,Staff.get_NickNameAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.Nickname add
+0x06000609,Staff.get_ID,ProcessManager.ReadUInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.Id add
+0x0600060C,Staff.get_FirstName,ProcessManager.ReadString,ldarg.0 BaseObject.MemoryAddress StaffOffsets.FirstName add 32 .ctor
+0x0600060D,Staff.get_LastName,ProcessManager.ReadString,ldarg.0 BaseObject.MemoryAddress StaffOffsets.LastName add 32 .ctor
+0x0600060E,Staff.get_Nickname,ProcessManager.ReadString,ldarg.0 BaseObject.MemoryAddress StaffOffsets.Nickname add 32 .ctor
+0x0600060F,Staff.get_Born,ProcessManager.ReadDateTime,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.DateOfBirth add
+0x06000611,Staff.get_NationalityAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.Nationality add
+0x06000615,Staff.get_Contract,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.ContractPointer add
+0x06000615,Staff.get_Contract,ProcessManager.ReadInt32,ceq stloc.3 ldloc.3 brtrue.s nop ldloc.0
+0x06000616,Staff.get_NumberOfContracts,ProcessManager.ReadByte,ldarg.0 BaseObject.MemoryAddress StaffOffsets.ContractPointer add 4 add
+0x06000618,Staff.get_ContractAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.ContractPointer add
+0x0600061A,Staff.get_Team,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.Team add
+0x0600061A,Staff.get_Team,ProcessManager.ReadInt32,ldloc.2 brtrue.s ldarg.0 BaseObject.MemoryAddress StaffOffsets.Team add
+0x0600061C,Staff.get_NationalTeam,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.NationalTeam add
+0x0600061C,Staff.get_NationalTeam,ProcessManager.ReadInt32,ldloc.2 brtrue.s ldarg.0 BaseObject.MemoryAddress StaffOffsets.NationalTeam add
+0x0600061E,Staff.get_Job,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.JobType add
+0x06000622,Staff.get_NationJob,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.NationJobType add
+0x06000626,Staff.get_CA,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.CurrentCoachingAbility add
+0x06000628,Staff.get_PA,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.PotentialCoachingAbility add
+0x0600062A,Staff.get_IntCaps,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.InternationalCaps add
+0x0600062C,Staff.get_IntGoals,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.InternationalGoals add
+0x0600062E,Staff.get_U21Caps,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.U21InternationalCaps add
+0x06000630,Staff.get_U21Goals,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.U21InternationalGoals add
+0x06000633,Staff.get_CityOfBirthAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.CityOfBirth add
+0x06000637,Staff.get_WorldReputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.WorldReputation add
+0x06000639,Staff.get_CurrentReputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.CurrentReputation add
+0x0600063B,Staff.get_HomeReputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.HomeReputation add
+0x0600063D,Staff.get_ChairmanAttributes,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.SkillsAdress add
+0x0600063E,Staff.get_CoachingAttributes,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.SkillsAdress add
+0x0600063F,Staff.get_StaffMentalAttributes,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.SkillsAdress add
+0x06000640,Staff.get_StaffPersonality,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.PersonalityAttributes add
+0x06000641,Staff.get_NonTacticalAttributes,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.SkillsAdress add
+0x06000642,Staff.get_RolesAttributes,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.StaffRolesAddress add
+0x06000643,Staff.get_TacticalAttributes,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.SkillsAdress add
+0x06000644,Staff.get_RelationsAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.RelationsAddress add
+0x06000644,Staff.get_RelationsAddress,ProcessManager.ReadInt32,BaseObject.MemoryAddress StaffOffsets.RelationsAddress add ProcessManager.ReadInt32 stloc.0 ldloc.0
+0x06000645,Staff.get_RelationsTotal,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.RelationsAddress add
+0x06000645,Staff.get_RelationsTotal,ProcessManager.ReadByte,add ProcessManager.ReadInt32 stloc.0 ldloc.0 4 add
+0x06000647,Staff.get_KnowledgeTotal,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 24 add
+0x06000647,Staff.get_KnowledgeTotal,ProcessManager.ReadByte,add ProcessManager.ReadInt32 stloc.0 ldloc.0 8 add
+0x06000648,Staff.get_KnowledgeAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 24 add
+0x06000649,Staff.get_Knowledge,ProcessManager.ReadInt32,brtrue.s nop ldarg.0 Staff.get_KnowledgeAddress 4 add
+0x06000649,Staff.get_Knowledge,ProcessManager.ReadInt32,ldloc.2 ldloc.1 4 ldloc.3 mul add
+0x06000664,Nation.get_ID,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress CountryOffsets.Id add
+0x06000665,Nation.get_CapitalAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress CountryOffsets.Capital add
+0x06000668,Nation.get_ContinentAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress CountryOffsets.Continent add
+0x0600066A,Nation.get_NumberOfTeams,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.NumberOfTeams add
+0x0600066B,Nation.get_TeamsListAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.TeamsListAddress add
+0x0600066C,Nation.get_Teams,ProcessManager.ReadInt32,ldarg.0 Nation.get_TeamsListAddress ldloc.1 4 mul add
+0x0600066D,Nation.get_NumberOfScouts,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 236 add
+0x0600066F,Nation.get_ScoutListAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 232 add
+0x06000670,Nation.get_Scouts,ProcessManager.ReadInt32,nop ldloc.1 ldloc.3 4 mul add
+0x06000671,Nation.get_Development,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress CountryOffsets.Development add
+0x06000673,Nation.get_Economy,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress CountryOffsets.Economy add
+0x06000675,Nation.get_EuroMember,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress CountryOffsets.EuroMember add
+0x06000677,Nation.get_FIFAPosition,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress CountryOffsets.FIFAPosition add
+0x06000679,Nation.get_FIFAScore,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress CountryOffsets.FIFAScore add
+0x0600067B,Nation.get_Importance,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress CountryOffsets.Importance add
+0x0600067D,Nation.get_LeagueImportancy,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress CountryOffsets.LeagueImportancy add
+0x0600067F,Nation.get_Reputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress CountryOffsets.Reputation add
+0x06000681,Nation.get_Name,ProcessManager.ReadString,BaseObject.MemoryAddress CountryOffsets.Name add ldloca.s ? ldloc.1
+0x06000683,Nation.get_YearsToGainNationality,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress CountryOffsets.YearsToGainNationality add
+0x06000685,Nation.get_NumberOfKits,ProcessManager.ReadByte,ldarg.0 BaseObject.MemoryAddress ClubOffsets.KitsAddress add 4 add
+0x06000686,Nation.get_KitsAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.KitsAddress add
+0x06000688,Nation.get_NumberOfLanguages,ProcessManager.ReadByte,ldarg.0 BaseObject.MemoryAddress CountryOffsets.Languages add 4 add
+0x06000689,Nation.get_LanguagesAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress CountryOffsets.Languages add
+0x0600068D,City.get_Name,ProcessManager.ReadString,BaseObject.MemoryAddress CityOffsets.Name add ldloca.s ? ldloc.1
+0x0600068E,City.get_ID,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress CityOffsets.ID add
+0x0600068F,City.get_Nation,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress CityOffsets.Country add
+0x06000691,City.get_Latitude,ProcessManager.ReadFloat,nop ldarg.0 BaseObject.MemoryAddress CityOffsets.Latitude add
+0x06000693,City.get_Longitude,ProcessManager.ReadFloat,nop ldarg.0 BaseObject.MemoryAddress CityOffsets.Longitude add
+0x06000695,City.get_Altitude,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress CityOffsets.Altitude add
+0x06000697,City.get_InhabintantsRange,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress CityOffsets.InhabintantsRange add
+0x06000699,City.get_Atraction,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress CityOffsets.Atraction add
+0x0600069E,League.get_ID,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress LeagueOffsets.Id add
+0x0600069F,League.get_Name,ProcessManager.ReadString,BaseObject.MemoryAddress LeagueOffsets.Name add ldloca.s ? ldloc.1
+0x060006A0,League.get_Reputation,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress LeagueOffsets.Reputation add
+0x060006A2,League.get_StandingsAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress LeagueOffsets.StandingsAddress add
+0x060006A2,League.get_StandingsAddress,ProcessManager.ReadInt32,BaseObject.MemoryAddress LeagueOffsets.StandingsAddress add ProcessManager.ReadInt32 stloc.0 ldloc.0
+0x060006A2,League.get_StandingsAddress,ProcessManager.ReadInt32,ldloc.0 ProcessManager.ReadInt32 stloc.0 ldloc.0 LeagueOffsets.StandingsTmp add
+0x060006A3,League.get_NumberOfTeams,ProcessManager.ReadByte,nop ldarg.0 League.get_StandingsAddress 4 sub
+0x060006A6,Standing.get_Position,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress LeagueOffsets.Position add
+0x060006A7,Standing.get_TeamAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress LeagueOffsets.TeamAddress add
+0x060006AC,Standing.get_GamesPlayed,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress LeagueOffsets.GamesPlayed add
+0x060006AE,Standing.get_Wins,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress LeagueOffsets.GamesWon add
+0x060006B0,Standing.get_Draws,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress LeagueOffsets.GamesDraws add
+0x060006B2,Standing.get_Lost,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress LeagueOffsets.GamesLost add
+0x060006B4,Standing.get_GoalsScored,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress LeagueOffsets.GoalsScored add
+0x060006B6,Standing.get_GoalsAllowed,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress LeagueOffsets.GoalsAllowed add
+0x060006B8,Standing.get_TotalPts,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress LeagueOffsets.TotalPts add
+0x060006E5,TechnicalAttributes.get_Corners,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Corners add
+0x060006E7,TechnicalAttributes.get_Crossing,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Crossing add
+0x060006E9,TechnicalAttributes.get_Dribbling,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Dribbling add
+0x060006EB,TechnicalAttributes.get_Finishing,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Finishing add
+0x060006ED,TechnicalAttributes.get_FirstTouch,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.FirstTouch add
+0x060006EF,TechnicalAttributes.get_Freekicks,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Freekicks add
+0x060006F1,TechnicalAttributes.get_Heading,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Heading add
+0x060006F3,TechnicalAttributes.get_LongShots,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.LongShots add
+0x060006F5,TechnicalAttributes.get_Longthrows,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Longthrows add
+0x060006F7,TechnicalAttributes.get_Marking,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Marking add
+0x060006F9,TechnicalAttributes.get_Passing,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Passing add
+0x060006FB,TechnicalAttributes.get_PenaltyTaking,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.PenaltyTaking add
+0x060006FD,TechnicalAttributes.get_Tackling,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Tackling add
+0x060006FF,TechnicalAttributes.get_Technique,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Technique add
+0x06000702,GoalKeeperAttributes.get_AerialAbility,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.AerialAbility add
+0x06000704,GoalKeeperAttributes.get_CommandOfArea,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.CommandOfArea add
+0x06000706,GoalKeeperAttributes.get_Communication,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Communication add
+0x06000708,GoalKeeperAttributes.get_Eccentricity,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Eccentricity add
+0x0600070A,GoalKeeperAttributes.get_Handling,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Handling add
+0x0600070C,GoalKeeperAttributes.get_Kicking,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Kicking add
+0x0600070E,GoalKeeperAttributes.get_OneOnOnes,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.OneOnOnes add
+0x06000710,GoalKeeperAttributes.get_Reflexes,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Reflexes add
+0x06000712,GoalKeeperAttributes.get_RushingOut,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.RushingOut add
+0x06000714,GoalKeeperAttributes.get_TendencyToPunch,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.TendencyToPunch add
+0x06000716,GoalKeeperAttributes.get_Throwing,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Throwing add
+0x06000719,HiddenAttributes.get_Consistency,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Consistency add
+0x0600071B,HiddenAttributes.get_Dirtiness,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Dirtiness add
+0x0600071D,HiddenAttributes.get_ImportantMatches,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.ImportantMatches add
+0x0600071F,HiddenAttributes.get_InjuryProness,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.InjuryProness add
+0x06000721,HiddenAttributes.get_Versatility,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Versatility add
+0x06000724,MentalAttributes.get_Aggression,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Aggression add
+0x06000726,MentalAttributes.get_Anticipation,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Anticipation add
+0x06000728,MentalAttributes.get_Bravery,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Bravery add
+0x0600072A,MentalAttributes.get_Composure,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Composure add
+0x0600072C,MentalAttributes.get_Concentration,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Concentration add
+0x0600072E,MentalAttributes.get_Creativity,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Creativity add
+0x06000730,MentalAttributes.get_Decisions,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Decisions add
+0x06000732,MentalAttributes.get_Determination,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Determination add
+0x06000734,MentalAttributes.get_Flair,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Flair add
+0x06000736,MentalAttributes.get_Influence,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Influence add
+0x06000738,MentalAttributes.get_OffTheBall,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.OffTheBall add
+0x0600073A,MentalAttributes.get_Positioning,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Positioning add
+0x0600073C,MentalAttributes.get_Teamwork,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Teamwork add
+0x0600073E,MentalAttributes.get_Workrate,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Workrate add
+0x06000741,PhysicalAttributes.get_Acceleration,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Acceleration add
+0x06000743,PhysicalAttributes.get_Agility,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Agility add
+0x06000745,PhysicalAttributes.get_Balance,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Balance add
+0x06000747,PhysicalAttributes.get_Jumping,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Jumping add
+0x06000749,PhysicalAttributes.get_LeftFoot,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.LeftFoot add
+0x0600074B,PhysicalAttributes.get_NaturalFitness,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.NaturalFitness add
+0x0600074D,PhysicalAttributes.get_Pace,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Pace add
+0x0600074F,PhysicalAttributes.get_RightFoot,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.RightFoot add
+0x06000751,PhysicalAttributes.get_Stamina,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Stamina add
+0x06000753,PhysicalAttributes.get_Strength,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Strength add
+0x06000756,PersonalityAttributes.get_Adaptability,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Adaptability add
+0x06000758,PersonalityAttributes.get_Ambition,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Ambition add
+0x0600075A,PersonalityAttributes.get_Loyalty,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Loyalty add
+0x0600075C,PersonalityAttributes.get_Pressure,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Pressure add
+0x0600075E,PersonalityAttributes.get_Professional,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Professional add
+0x06000760,PersonalityAttributes.get_Sportsmanship,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Sportmanship add
+0x06000762,PersonalityAttributes.get_Temperament,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Temperament add
+0x06000764,PersonalityAttributes.get_Controversy,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress SkillOffsets.Controversy add
+0x0600079F,Knowledge.get_Country,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress
+0x060007A1,Knowledge.get_Value,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 24 add
+0x0600081E,Positions.get_Attacker,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.Attacker add
+0x06000820,Positions.get_AttackingMidfielder,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.AttackingMidfielder add
+0x06000822,Positions.get_Centre,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.Centre add
+0x06000824,Positions.get_Defender,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.Defender add
+0x06000826,Positions.get_DefensiveMidfielder,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.DefensiveMidfielder add
+0x06000828,Positions.get_FreeRole,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.FreeRole add
+0x0600082A,Positions.get_Goalkeeper,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.Goalkeeper add
+0x0600082C,Positions.get_Left,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.Left add
+0x0600082E,Positions.get_Midfielder,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.Midfielder add
+0x06000830,Positions.get_Right,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.Right add
+0x06000832,Positions.get_Sweeper,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.Sweeper add
+0x06000834,Positions.get_WingBack,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.WingBack add
+0x06000837,NewPositions.get_AttackerCentral,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.NewAttCentre add
+0x06000839,NewPositions.get_AttackingMidCentral,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.NewAttMidCentre add
+0x0600083B,NewPositions.get_AttackingMidLeft,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.NewAttMidLeft add
+0x0600083D,NewPositions.get_AttackingMidRight,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.NewAttMidRight add
+0x0600083F,NewPositions.get_DefenderCentral,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.NewDefCentre add
+0x06000841,NewPositions.get_DefenderLeft,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.NewDefLeft add
+0x06000843,NewPositions.get_DefenderRight,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.NewDefRight add
+0x06000845,NewPositions.get_DefensiveMidfielderCentral,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.NewDefMidCentre add
+0x06000847,NewPositions.get_MidfielderCentral,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.NewMidCentre add
+0x06000849,NewPositions.get_MidfielderLeft,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.NewMidLeft add
+0x0600084B,NewPositions.get_MidfielderRight,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.NewMidRight add
+0x0600084D,NewPositions.get_WingBackLeft,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.NewWingBackLeft add
+0x0600084F,NewPositions.get_WingBackRight,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress PositionOffsets.NewWingBackRight add
+0x06000895,Club.get_Name,ProcessManager.ReadString,BaseObject.MemoryAddress ClubOffsets.Name add ldloca.s ? ldloc.2
+0x06000897,Club.get_ShortName,ProcessManager.ReadString,BaseObject.MemoryAddress ClubOffsets.ShortName add ldloca.s ? ldloc.1
+0x06000898,Club.get_MaxAffiliatedClubNumber,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.MaxAffiliatedClubNumber add
+0x06000899,Club.get_NumberOfAffiliatedClubs,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.NumberOfAffiliatedClubs add
+0x0600089B,Club.get_AffiliationsListAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.AffiliationsListAddress add
+0x0600089C,Club.get_Affiliations,ProcessManager.ReadInt32,ldarg.0 Club.get_AffiliationsListAddress ldloc.1 4 mul add
+0x0600089D,Club.get_NumberOfTeams,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.NumberOfTeams add
+0x0600089E,Club.get_TeamsListAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.TeamsListAddress add
+0x0600089F,Club.get_Teams,ProcessManager.ReadInt32,ldarg.0 Club.get_TeamsListAddress ldloc.1 4 mul add
+0x060008A1,Club.get_NumberOfManDirectors,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 224 add
+0x060008A3,Club.get_ManDirectorsListAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 220 add
+0x060008A4,Club.get_ManDirectors,ProcessManager.ReadInt32,nop ldloc.1 ldloc.3 4 mul add
+0x060008A6,Club.get_NumberOfScouts,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 236 add
+0x060008A8,Club.get_ScoutListAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 232 add
+0x060008A9,Club.get_Scouts,ProcessManager.ReadInt32,nop ldloc.1 ldloc.3 4 mul add
+0x060008AA,Club.get_Chairman,ProcessManager.ReadInt32,nop ldloc.0 ldarg.0 BaseObject.MemoryAddress 212 add
+0x060008AC,Club.get_NumberOfKits,ProcessManager.ReadByte,ldarg.0 BaseObject.MemoryAddress ClubOffsets.KitsAddress add 4 add
+0x060008AD,Club.get_KitsAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.KitsAddress add
+0x060008AF,Club.get_YearFounded,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.YearFounded add
+0x060008B1,Club.get_ID,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.ID add
+0x060008B2,Club.get_AverageAttendance,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.AverageAttendance add
+0x060008B4,Club.get_FinanceAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.FinanceAddress add
+0x060008B6,Club.get_CountryAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.Country add
+0x060008BB,Club.get_MaximumAttendance,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.MaximumAttendance add
+0x060008BD,Club.get_MinimumAttendance,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.MinimumAttendance add
+0x060008BF,Club.get_Status,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.Status add
+0x060008C1,Club.get_TrainingGround,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.TrainingGround add
+0x060008C3,Club.get_Morale,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.Morale add
+0x060008C5,Club.get_YouthSetup,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.YouthSetup add
+0x060008C8,Club.get_YouthAcademy,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.YouthAcademy add
+0x060008CA,Club.get_NumberOfSponsors,ProcessManager.ReadByte,ldarg.0 BaseObject.MemoryAddress ClubOffsets.Sponsors add 4 add
+0x060008CB,Club.get_SponsorsAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.Sponsors add
+0x060008CC,Club.get_Sponsors,ProcessManager.ReadInt32,ldloc.2 ldloc.1 4 ldloc.3 mul add
+0x060008CD,Club.get_RelationsAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress ClubOffsets.Relations add
+0x060008CE,Club.get_RelationsTotal,ProcessManager.ReadByte,ldarg.0 BaseObject.MemoryAddress ClubOffsets.Relations add 4 add
+0x060009F3,ClubDebt.get_Club,ProcessManager.ReadInt32,<>c__DisplayClass1..ctor stloc.0 nop ldloc.0 ldarg.0 BaseObject.MemoryAddress
+0x060009F5,ClubDebt.get_Amount,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 4 add
+0x060009F7,ClubDebt.get_LoanedFrom,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 20 add
+0x060009F9,ClubDebt.get_EndDate,ProcessManager.ReadDateTime,nop ldarg.0 BaseObject.MemoryAddress 16 add
+0x060009FC,Clausule.get_Type,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 8 add
+0x060009FE,Clausule.get_Value,ProcessManager.ReadInt32,brtrue.s nop ldarg.0 BaseObject.MemoryAddress 4 add
+0x060009FE,Clausule.get_Value,ProcessManager.ReadInt32,stloc.0 br.s ldarg.0 BaseObject.MemoryAddress 4 add
+0x06000A5D,Relation.get_ObjectAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress
+0x06000A5F,Relation.get_ObjectType,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 4 add
+0x06000A61,Relation.get_RelationType,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 6 add
+0x06000A63,Relation.get_RelationType2,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 5 add
+0x06000A65,Relation.get_Value,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 7 add
+0x06000B55,ChairmanAttributes.get_Business,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Business add
+0x06000B57,ChairmanAttributes.get_Interference,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Interference add
+0x06000B59,ChairmanAttributes.get_Patience,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Patience add
+0x06000B5B,ChairmanAttributes.get_Resources,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Resources add
+0x06000B5E,CoachingAttributes.get_Attacking,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachingAttacking add
+0x06000B60,CoachingAttributes.get_Defending,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachingDefending add
+0x06000B62,CoachingAttributes.get_Fitness,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachingFitness add
+0x06000B64,CoachingAttributes.get_Goalkeepers,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachingGoalkeepers add
+0x06000B66,CoachingAttributes.get_Mental,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachingMental add
+0x06000B68,CoachingAttributes.get_Player,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachingPlayer add
+0x06000B6A,CoachingAttributes.get_Tactical,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachingTactical add
+0x06000B6C,CoachingAttributes.get_Technical,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachingTechnical add
+0x06000B6E,CoachingAttributes.get_ManManagement,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.ManManagement add
+0x06000B70,CoachingAttributes.get_WorkingWithYoungsters,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.WorkingWithYoungsters add
+0x06000B73,StaffMentalAttributes.get_Adaptability,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Adaptability add
+0x06000B75,StaffMentalAttributes.get_Determination,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Determination add
+0x06000B77,StaffMentalAttributes.get_JudgingPlayerAbility,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.JudgingPlayerAbility add
+0x06000B79,StaffMentalAttributes.get_JudgingPlayerPotential,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.JudgingPlayerPotential add
+0x06000B7B,StaffMentalAttributes.get_LevelOfDiscipline,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.LevelOfDiscipline add
+0x06000B7D,StaffMentalAttributes.get_Motivating,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Motivating add
+0x06000B7F,StaffMentalAttributes.get_Physiotherapy,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Physiotherapy add
+0x06000B81,StaffMentalAttributes.get_TacticalKnowledge,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.TacticalKnowledge add
+0x06000B84,StaffPersonality.get_Adaptability,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachAdaptability add
+0x06000B86,StaffPersonality.get_Ambition,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachAmbition add
+0x06000B88,StaffPersonality.get_Controversy,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachControversy add
+0x06000B8A,StaffPersonality.get_Determination,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Determination add
+0x06000B8C,StaffPersonality.get_Loyalty,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachLoyalty add
+0x06000B8E,StaffPersonality.get_Pressure,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachPressure add
+0x06000B90,StaffPersonality.get_Professionalism,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachProfessionalism add
+0x06000B92,StaffPersonality.get_Sportsmanship,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachSportsmanship add
+0x06000B94,StaffPersonality.get_Temperament,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachTemperament add
+0x06000B97,NonTacticalAttributes.get_BuyingPlayers,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.BuyingPlayers add
+0x06000B99,NonTacticalAttributes.get_HardnessOfTraining,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.HardnessOfTraining add
+0x06000B9B,NonTacticalAttributes.get_MindGames,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.MindGames add
+0x06000B9D,NonTacticalAttributes.get_SquadRotation,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.SquadRotation add
+0x06000BA0,RolesAttributes.get_AssistantManager,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.AssistantManager add
+0x06000BA2,RolesAttributes.get_Coach,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Coach add
+0x06000BA4,RolesAttributes.get_FitnessCoach,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.FitnessCoach add
+0x06000BA6,RolesAttributes.get_GoalkeepingCoach,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.GoalkeepingCoach add
+0x06000BA8,RolesAttributes.get_Manager,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Manager add
+0x06000BAA,RolesAttributes.get_Physio,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Physio add
+0x06000BAC,RolesAttributes.get_Scout,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Scout add
+0x06000BAF,CoachTacticalAttributes.get_Attacking,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Attacking add
+0x06000BB1,CoachTacticalAttributes.get_Depth,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Depth add
+0x06000BB3,CoachTacticalAttributes.get_Directness,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Directness add
+0x06000BB5,CoachTacticalAttributes.get_Flamboyancy,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Flamboyancy add
+0x06000BB7,CoachTacticalAttributes.get_Flexibility,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Flexibility add
+0x06000BB9,CoachTacticalAttributes.get_FreeRoles,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.FreeRoles add
+0x06000BBB,CoachTacticalAttributes.get_Marking,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.CoachMarking add
+0x06000BBD,CoachTacticalAttributes.get_OffSide,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.OffSide add
+0x06000BBF,CoachTacticalAttributes.get_Pressing,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Pressing add
+0x06000BC1,CoachTacticalAttributes.get_SittingBack,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.SittingBack add
+0x06000BC3,CoachTacticalAttributes.get_Tempo,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Tempo add
+0x06000BC5,CoachTacticalAttributes.get_UseOfPlaymaker,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.UseOfPlaymaker add
+0x06000BC7,CoachTacticalAttributes.get_UseOfSubstitutions,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.UseOfSubstitutions add
+0x06000BC9,CoachTacticalAttributes.get_Width,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress StaffSkillOffsets.Width add
+0x06000BCF,Gamer.get_FirstNameAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.FirstName add
+0x06000BD1,Gamer.get_LastNameAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.LastName add
+0x06000BD3,Gamer.get_NickNameAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.Nickname add
+0x06000BD5,Gamer.get_ID,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.Id add
+0x06000BD7,Gamer.get_FirstName,ProcessManager.ReadString,ldarg.0 BaseObject.MemoryAddress StaffOffsets.FirstName add 32 .ctor
+0x06000BD8,Gamer.get_LastName,ProcessManager.ReadString,ldarg.0 BaseObject.MemoryAddress StaffOffsets.LastName add 32 .ctor
+0x06000BD9,Gamer.get_Nickname,ProcessManager.ReadString,ldarg.0 BaseObject.MemoryAddress StaffOffsets.Nickname add 32 .ctor
+0x06000BDA,Gamer.get_CA,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress GamerOffsets.CA add
+0x06000BDC,Gamer.get_PA,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress GamerOffsets.PA add
+0x06000BDE,Gamer.get_IntCaps,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress GamerOffsets.InternationalCaps add
+0x06000BE0,Gamer.get_IntGoals,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress GamerOffsets.InternationalGoals add
+0x06000BE2,Gamer.get_U21Caps,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress GamerOffsets.U21InternationalCaps add
+0x06000BE4,Gamer.get_U21Goals,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress GamerOffsets.U21InternationalGoals add
+0x06000BE7,Gamer.get_CityOfBirthAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StaffOffsets.CityOfBirth add
+0x06000BEB,Gamer.get_WorldReputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress 516 sub
+0x06000BED,Gamer.get_CurrentReputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress 518 sub
+0x06000BEF,Gamer.get_HomeReputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress 520 sub
+0x06000BF2,Gamer.get_CoachingAttributes,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress GamerOffsets.SkillsAdress add
+0x06000BF4,GamerMentalAttributes.get_HandsOnApproach,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress GamerOffsets.HandsOnApproach add
+0x06000BF6,GamerMentalAttributes.get_DomesticPlayerBias,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress GamerOffsets.DomesticPlayerBias add
+0x06000BF8,GamerMentalAttributes.get_TacticalConsistency,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress GamerOffsets.TacticalConsistency add
+0x06000BFA,GamerMentalAttributes.get_ClubPlayerLoyalty,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress GamerOffsets.ClubPlayerLoyalty add
+0x06000BFC,GamerMentalAttributes.get_SquadDiscipline,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress GamerOffsets.SquadDiscipline add
+0x06000BFE,GamerMentalAttributes.get_FinancialControl,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress GamerOffsets.FinancialControl add
+0x06000D5E,Language.get_ID,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress LanguageOffsets.ID add
+0x06000D60,Language.get_Name,ProcessManager.ReadString,BaseObject.MemoryAddress LanguageOffsets.Name add ldloca.s ? ldloc.1
+0x06000D61,Language.get_Influence,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress LanguageOffsets.Influence add
+0x06000D63,Language.get_Difficulty,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress LanguageOffsets.Difficulty add
+0x06000D67,LanguageKnowledge.get_Language,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress LanguageKnowledgeOffsets.Language add
+0x06000D69,LanguageKnowledge.get_Percetage,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress LanguageKnowledgeOffsets.Percentage add
+0x06000D6D,LanguageSpoken.get_PlayerUsedAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress LanguageSpokenOffsets.Player add
+0x06000D6F,LanguageSpoken.get_Language,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress LanguageSpokenOffsets.Language add
+0x06000D71,LanguageSpoken.get_Value,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress LanguageSpokenOffsets.Value add
+0x06000DA9,Team.get_ClubAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress TeamOffsets.ClubAddress add
+0x06000DAB,Team.get_Type,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress TeamOffsets.Type add
+0x06000DAE,Team.get_Reputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress TeamOffsets.Reputation add
+0x06000DB0,Team.get_NumberOfPlayers,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress TeamOffsets.NumberOfPlayers add
+0x06000DB2,Team.get_PlayersListAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress TeamOffsets.PlayersAddress add
+0x06000DB3,Team.get_StadiumAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress TeamOffsets.StadiumAddress add
+0x06000DB7,Team.get_LeagueAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 68 add
+0x06000DB9,Team.get_Players,ProcessManager.ReadInt32,nop ldloc.1 ldloc.3 4 mul add
+0x06000DBA,Team.get_NumberOfStaff,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 184 add
+0x06000DBC,Team.get_StaffListAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 180 add
+0x06000DBD,Team.get_Staff,ProcessManager.ReadInt32,nop ldloc.1 ldloc.3 4 mul add
+0x06000DBE,Team.get_NumberOfPhysio,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 156 add
+0x06000DC0,Team.get_PhysioListAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 152 add
+0x06000DC1,Team.get_Physio,ProcessManager.ReadInt32,nop ldloc.1 ldloc.3 4 mul add
+0x06000DC2,Team.get_Manager,ProcessManager.ReadInt32,nop ldloc.0 ldarg.0 BaseObject.MemoryAddress 100 add
+0x06000E2F,Continent.get_Name,ProcessManager.ReadString,BaseObject.MemoryAddress ContinentOffsets.ContinentName add ldloca.s ? ldloc.2
+0x06000EB5,Stadium.get_ID,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 20 add
+0x06000EB6,Stadium.get_PitchLength,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress StadiumOffsets.Length add
+0x06000EB8,Stadium.get_PitchWidth,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress StadiumOffsets.Width add
+0x06000EBA,Stadium.get_MaxCapacity,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StadiumOffsets.MaxCapacity add
+0x06000EBC,Stadium.get_SeatingCapacity,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StadiumOffsets.SeatingCapacity add
+0x06000EBE,Stadium.get_ExpansionCapacity,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StadiumOffsets.ExpansionCapacity add
+0x06000EC0,Stadium.get_StadiumCapacity,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StadiumOffsets.StadiumCapacity add
+0x06000EC2,Stadium.get_UsedCapacity,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress StadiumOffsets.UsedCapacity add
+0x06000EC4,Stadium.get_Name,ProcessManager.ReadString,BaseObject.MemoryAddress StadiumOffsets.Name add ldloca.s ? ldloc.1
+0x06000EC5,Stadium.get_Extras,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 90 add
+0x06000EC7,Stadium.get_PitchCondition,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 92 add
+0x06000ECA,Affiliation.get_ParentClubAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress AffiliationOffsets.ParentClub add
+0x06000ECC,Affiliation.get_FeederClubAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress AffiliationOffsets.FeederClub add
+0x06000ED2,Affiliation.get_GetBenefitType2,ProcessManager.ReadInt32,nop ldarg.0 ldarg.0 BaseObject.MemoryAddress AffiliationOffsets.BenefitType add
+0x06000ED4,Affiliation.get_GetBenefitType,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress AffiliationOffsets.BenefitType add
+0x06000ED6,Affiliation.get_GetBenefits,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress AffiliationOffsets.Benefits add
+0x06000EDA,Affiliation.get_StartDate,ProcessManager.ReadDateTime,nop ldarg.0 BaseObject.MemoryAddress AffiliationOffsets.StartDate add
+0x06000EDC,Affiliation.get_AnnualPayment,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress AffiliationOffsets.AnnualPayment add
+0x06000EE3,Sponsor.get_Type,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress SponsorOffsets.Type add
+0x06000EE5,Sponsor.get_EndDate,ProcessManager.ReadDateTime,nop ldarg.0 BaseObject.MemoryAddress SponsorOffsets.EndDate add
+0x06000EE7,Sponsor.get_Value,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress SponsorOffsets.Value add
+0x06000EEA,Kit.get_Background,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 4 add
+0x06000EEA,Kit.get_Background,ProcessManager.ReadByte,ProcessManager.ReadByte stloc.2 ldarg.0 BaseObject.MemoryAddress 5 add
+0x06000EEA,Kit.get_Background,ProcessManager.ReadByte,ProcessManager.ReadByte stloc.1 ldarg.0 BaseObject.MemoryAddress 6 add
+0x06000EEC,Kit.get_Foreground,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress
+0x06000EEC,Kit.get_Foreground,ProcessManager.ReadByte,ProcessManager.ReadByte stloc.2 ldarg.0 BaseObject.MemoryAddress 1 add
+0x06000EEC,Kit.get_Foreground,ProcessManager.ReadByte,ProcessManager.ReadByte stloc.1 ldarg.0 BaseObject.MemoryAddress 2 add
+0x06000EEE,Kit.get_Trim,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 8 add
+0x06000EEE,Kit.get_Trim,ProcessManager.ReadByte,ProcessManager.ReadByte stloc.2 ldarg.0 BaseObject.MemoryAddress 9 add
+0x06000EEE,Kit.get_Trim,ProcessManager.ReadByte,ProcessManager.ReadByte stloc.1 ldarg.0 BaseObject.MemoryAddress 10 add
+0x06000EF0,Kit.get_Type,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 20 add
+0x06000F6D,Finances.get_IsValid,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress
+0x06000F6E,Finances.get_Balance,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress FinancialOffsets.Balance add
+0x06000F70,Finances.get_RemainingTransferBudget,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress FinancialOffsets.RemainingTransferBudget add
+0x06000F72,Finances.get_SeasonTransferBudget,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress FinancialOffsets.SeasonTransferBudget add
+0x06000F74,Finances.get_TransferRevenueMadeAvailable,ProcessManager.ReadSByte,nop ldarg.0 BaseObject.MemoryAddress FinancialOffsets.TransferRevenueMadeAvailable add
+0x06000F76,Finances.get_WageBudget,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress FinancialOffsets.WageBudget add
+0x06000F78,Finances.get_WageBudgetUsed,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress FinancialOffsets.WageBudgetUsed add
+0x06000F79,Finances.get_SugarDaddy,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress FinancialOffsets.SugarDaddy add
+0x06000F82,TransferInfo.get_Player,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 4 add
+0x06000F84,TransferInfo.get_SellerTeam,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 16 add
+0x06000F86,TransferInfo.get_BuyerTeam,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 8 add
+0x06000F88,TransferInfo.get_Value,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 24 add
+0x06000F8A,TransferInfo.get_Status,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress 40 add
+0x06000F8D,TransferDate.get_Player,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 12 add
+0x06000F8F,TransferDate.get_Date,ProcessManager.ReadDateTime,nop ldarg.0 BaseObject.MemoryAddress 4 add
+0x06000F92,PlayerStaff.get_UID,ProcessManager.ReadUInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.Id add
+0x06000F93,PlayerStaff.get_CityOfBirth,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 64 add
+0x06000F95,PlayerStaff.get_FirstName,ProcessManager.ReadString,ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.FirstName add 32 .ctor
+0x06000F96,PlayerStaff.get_LastName,ProcessManager.ReadString,ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.LastName add 32 .ctor
+0x06000F97,PlayerStaff.get_Nickname,ProcessManager.ReadString,ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.Nickname add 32 .ctor
+0x06000F98,PlayerStaff.get_NationAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.Nationality add
+0x06000F9C,PlayerStaff.get_CA,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.Ca add
+0x06000F9E,PlayerStaff.get_PA,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.Pa add
+0x06000FA0,PlayerStaff.get_Value,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.Value add
+0x06000FA2,PlayerStaff.get_AskValue,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.AskValue add
+0x06000FA4,PlayerStaff.get_Born,ProcessManager.ReadDateTime,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.DateOfBirth add
+0x06000FA7,PlayerStaff.get_Fitness,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.Fitness add
+0x06000FA9,PlayerStaff.get_Condition,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.Condition add
+0x06000FAB,PlayerStaff.get_Jadeness,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.Jadeness add
+0x06000FAD,PlayerStaff.get_IntCaps,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.InternationalCaps add
+0x06000FAF,PlayerStaff.get_IntGoals,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.InternationalGoals add
+0x06000FB1,PlayerStaff.get_U21Caps,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.U21InternationalCaps add
+0x06000FB3,PlayerStaff.get_U21Goals,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.U21InternationalGoals add
+0x06000FB5,PlayerStaff.get_Height,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.Height add
+0x06000FB7,PlayerStaff.get_Weight,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.Weight add
+0x06000FB9,PlayerStaff.get_Morale,ProcessManager.ReadByte,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.Morale add
+0x06000FBB,PlayerStaff.get_WorldReputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.WorldReputation add
+0x06000FBD,PlayerStaff.get_CurrentReputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.CurrentReputation add
+0x06000FBF,PlayerStaff.get_HomeReputation,ProcessManager.ReadInt16,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.HomeReputation add
+0x06000FC1,PlayerStaff.get_ContractAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress PlayerStaffOffsets.ContractAddress add
+0x06000FC5,PlayerStaff.get_Contract,ProcessManager.ReadInt32,ceq stloc.2 ldloc.2 brtrue.s nop ldloc.0
+0x06000FC7,PlayerStaff.get_AttributesAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 284 sub
+0x06000FC8,PlayerStaff.get_PersonalityAddress,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 88 add
+0x06000FD1,PlayerStaff.get_ChairmanAttributes,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 52 sub
+0x06000FD2,PlayerStaff.get_CoachingAttributes,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 52 sub
+0x06000FD3,PlayerStaff.get_StaffMentalAttributes,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 52 sub
+0x06000FD4,PlayerStaff.get_StaffPersonality,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 88 add
+0x06000FD5,PlayerStaff.get_NonTacticalAttributes,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 52 sub
+0x06000FD6,PlayerStaff.get_RolesAttributes,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 128 add
+0x06000FD7,PlayerStaff.get_TacticalAttributes,ProcessManager.ReadInt32,nop ldarg.0 BaseObject.MemoryAddress 52 sub
