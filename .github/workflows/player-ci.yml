@@ -20,5 +20,5 @@ jobs:
       - name: Player API tests
         if: success() || failure()
         run: |
-          mcs -out:/tmp/FM09PlayerCheck.exe src/*.cs tests/PlayerCheck.cs tests/PlayerInfoCheck.cs tests/PlayerRelationsCheck.cs tests/PlayerRunner.cs
+          mcs -out:/tmp/FM09PlayerCheck.exe src/*.cs tests/PlayerCheck.cs tests/PlayerInfoCheck.cs tests/PlayerRelationsCheck.cs tests/PlayerContractCheck.cs tests/PlayerRunner.cs
           mono /tmp/FM09PlayerCheck.exe

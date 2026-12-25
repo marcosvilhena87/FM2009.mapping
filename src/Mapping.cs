@@ -166,10 +166,10 @@ namespace FM09
         public int Contract(int b,bool loan=false,bool dual=false)
         {
             if(dual && loan) return -1;
-            int slot=b+(dual?168:404);
+            int slot=checked(b+Offset(dual?"PlayerStaffOffsets.ContractAddress":"PlayerOffsets.ContractAddress"));
             int list=Int(slot);
-            if(list==0 || (loan && Byte(slot+4)<2)) return -1;
-            return Int(list+(loan?4:0));
+            if(list<=0 || (loan && Byte(checked(slot+4))<2)) return -1;
+            return Int(checked(list+(loan?4:0)));
         }
         public int ContractClub(int c) { return c<=0 ? 0 : Int(c+8); }
         public int ContractPerson(int c) { return c<=0 ? 0 : Int(c+4); }

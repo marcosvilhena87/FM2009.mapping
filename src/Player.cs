@@ -264,6 +264,23 @@ namespace FM09
         public short PA { get { return map.Ability(BaseAddress,Dual?"PlayerStaff":"Player",true); } }
         // PlayerStaff has no confirmed relation descriptor for its own base.
         public PlayerRelations Relations { get { return Dual ? null : PlayerRelations.Read(map, BaseAddress); } }
+        public PlayerContract Contract { get { return PlayerContract.At(map,map.Contract(BaseAddress,false,Dual)); } }
+        public PlayerContract LoanContract { get { return PlayerContract.At(map,map.Contract(BaseAddress,true,Dual)); } }
+        public bool HasContract { get { return Contract!=null; } }
+        public bool HasLoanContract { get { return LoanContract!=null; } }
+        int ContractSlot { get { return checked(BaseAddress+map.Offset("PlayerOffsets.ContractAddress")); } }
+        public byte? NumberOfContracts { get { return Dual ? (byte?)null : map.Byte(checked(ContractSlot+4)); } }
+        public byte? FutureTransferStatus { get { return Dual ? (byte?)null : map.Byte(checked(ContractSlot+20)); } }
+        public PlayerContract FutureContract { get { return Dual ? null : PlayerContract.Future(map,ContractSlot); } }
+        public IReadOnlyList<ContractClause> Clauses
+        {
+            get
+            {
+                if (Dual) return null;
+                var contract=Contract;
+                return contract==null ? null : contract.ReadClauses();
+            }
+        }
         public PlayerInfo Info { get; private set; }
         public Attributes Attributes { get; private set; }
         public Positions Positions { get; private set; }
