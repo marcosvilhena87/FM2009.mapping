@@ -18,6 +18,90 @@ static class PlayerRelationsCheck
         for (int i=0; i<4; i++) mem[address+i] = unchecked((byte)(value >> (8*i)));
     }
 
+    static void Name(Dictionary<int,byte> mem,int slot,int ptr,string value,bool personal=false)
+    {
+        Put(mem,slot,ptr);
+        if (personal) { Put(mem,ptr+32,ptr+64); ptr+=64; }
+        Put(mem,ptr+12,ptr+128);
+        int address=ptr+128;
+        foreach(char c in value+"\0")
+        {
+            mem[address++]=(byte)c;
+            mem[address++]=(byte)(c>>8);
+        }
+    }
+
+    static void CheckTargets(Dictionary<int,byte> mem, Mapping map, PlayerRelations rows)
+    {
+        var person=rows[0];
+        int slot=person.BaseAddress;
+        Put(mem,20000,map.Tag("Player"));
+        Put(mem,21000,map.Tag("Staff"));
+        Put(mem,22000,map.Tag("PlayerStaff"));
+        foreach(int p in new[]{20000,21000,22000}) Put(mem,p+20,-2);
+        Name(mem,20052,40000,"Zé",true);
+        Put(mem,21048,0);
+        Name(mem,21040,41000,"Luís",true);
+        Name(mem,21044,42000,"Sá",true);
+        Name(mem,22052,43000,"Pelé",true);
+        Put(mem,slot,20000);
+        Eq(19764,person.Person.BaseAddress);
+        Eq("Zé",person.Resolve().DisplayedName);
+        Eq(4294967294u,person.Person.Player.UID);
+        Eq(null,person.Person.Staff);
+        Eq(null,person.Club);
+        Put(mem,slot,21000);
+        Eq(20944,person.Person.Staff.BaseAddress);
+        Eq("Luís Sá",person.Person.DisplayedName);
+        Eq(4294967294u,person.Person.UID);
+        Eq(null,person.Person.Player);
+        Put(mem,slot,22000);
+        Eq(22000,person.Person.PlayerStaff.BaseAddress);
+        Eq("Pelé",person.Person.DisplayedName);
+        Eq(null,person.Person.PlayerStaff.Relations);
+        var index=new RelationPersonIndex(map,new[]{20000,21000,22000,22000});
+        Put(mem,slot,22236);
+        Eq(22000,person.Resolve(index).BaseAddress);
+        Eq("Pelé",person.Resolve(index).DisplayedName);
+        Put(mem,22236,map.Tag("Staff"));
+        Eq(null,person.Resolve(new RelationPersonIndex(map,new[]{22000,22236})));
+        Put(mem,slot,23000);
+        Put(mem,23000,0);
+        Eq(null,person.Resolve());
+        Eq(null,person.Resolve(index));
+        Put(mem,slot,0);
+        Eq(null,person.Person);
+        Eq(null,rows[11].Resolve());
+
+        Put(mem,rows[2].BaseAddress,30000);
+        Put(mem,30020,101);
+        Name(mem,30040,44000,"Clube do Pará");
+        Name(mem,30044,45000,"Pará");
+        Eq(101,rows[2].Club.ID);
+        Eq("Pará",rows[2].Resolve().DisplayedName);
+        Eq(null,rows[2].Team);
+        Put(mem,30044,0);
+        Eq("Clube do Pará",rows[2].Club.DisplayedName);
+        foreach(var row in new[]{rows[5],rows[9]})
+        {
+            Put(mem,row.BaseAddress,31000);
+            Put(mem,31020,102);
+            Put(mem,31028,30000);
+            mem[31040]=255;
+            Eq(31000,row.Resolve().BaseAddress);
+            Eq(102,row.Team.IdRaw);
+            Eq((sbyte)-1,row.Team.Type);
+            Eq(101,row.Club.ID);
+            Eq("Clube do Pará",row.Team.DisplayedName);
+            Put(mem,31028,0);
+            Eq(null,row.Club);
+            Eq("",row.Team.DisplayedName);
+        }
+        Put(mem,rows[7].BaseAddress,32000);
+        Name(mem,32040,46000,"Brasil");
+        Eq("Brasil",rows[7].Resolve().DisplayedName);
+    }
+
     public static void Run()
     {
         foreach (var line in File.ReadAllLines("docs/versoes.csv").Skip(1))
@@ -84,6 +168,7 @@ static class PlayerRelationsCheck
             Eq((byte)225,r[11].Value);
             mem[8007]=42;
             Eq((byte)42,r[0].Value);
+            CheckTargets(mem,map,r);
             Put(mem,5328,9000);
             mem[9004]=1;
             Put(mem,9000,9500);

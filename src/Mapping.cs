@@ -114,7 +114,12 @@ namespace FM09
 
         public int PersonBase(int p)
         {
-            switch(Kind(p)) {
+            return AdjustPersonBase(p, Kind(p));
+        }
+
+        internal static int AdjustPersonBase(int p, string kind)
+        {
+            switch(kind) {
                 case "Player": return p-236;
                 case "Staff": case "Gamer": return p-56;
                 case "PlayerStaff": return p;

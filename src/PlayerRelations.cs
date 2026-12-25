@@ -39,6 +39,45 @@ namespace FM09
         {
             get { return ObjectType == RelationObjectType.Country && Type2 == RelationType2.EligibleForNation; }
         }
+        public Person Person
+        {
+            get { return ObjectType == RelationObjectType.Person ? FM09.Person.At(map, ObjectAddress) : null; }
+        }
+        public Team Team
+        {
+            get
+            {
+                var kind = ObjectType;
+                if (kind != RelationObjectType.Team && kind != RelationObjectType.FormedClub) return null;
+                int address = ObjectAddress;
+                return address > 0 ? new Team(map, address) : null;
+            }
+        }
+        public Club Club
+        {
+            get
+            {
+                if (ObjectType == RelationObjectType.Club)
+                {
+                    int address = ObjectAddress;
+                    return address > 0 ? new Club(map, address) : null;
+                }
+                var team = Team;
+                return team == null ? null : team.Club;
+            }
+        }
+        public IRelationTarget Resolve(RelationPersonIndex people = null)
+        {
+            switch (ObjectType)
+            {
+                case RelationObjectType.Person: return people == null ? Person : people.Resolve(map, ObjectAddress);
+                case RelationObjectType.Club: return Club;
+                case RelationObjectType.Team:
+                case RelationObjectType.FormedClub: return Team;
+                case RelationObjectType.Country: return Nation;
+                default: return null;
+            }
+        }
         public Nation Nation
         {
             get { return ObjectType == RelationObjectType.Country ? FM09.Nation.At(map, ObjectAddress) : null; }

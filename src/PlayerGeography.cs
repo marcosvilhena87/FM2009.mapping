@@ -1,6 +1,6 @@
 namespace FM09
 {
-    public sealed class Nation
+    public sealed class Nation : IRelationTarget
     {
         readonly Mapping map;
         public int BaseAddress { get; private set; }
@@ -10,6 +10,7 @@ namespace FM09
             return address > 0 ? new Nation(map, address) : null;
         }
 
+        public string DisplayedName { get { return Name; } }
         public int ID { get { return (int)map.Raw(BaseAddress, "Nation.get_ID"); } }
         public string Name { get { return map.Name(checked(BaseAddress + map.Offset("CountryOffsets.Name"))); } }
     }
