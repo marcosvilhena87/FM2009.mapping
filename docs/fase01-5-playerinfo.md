@@ -90,6 +90,8 @@ Nation.ID e City.ID leem Int32 em +20 (06000664 e 0600068E). Para Nation.Name e 
 
 ### Outras nacionalidades
 
+A [Fase 01.5.3](fase01-5-3-playerrelations.md) centraliza a leitura em `Player.Relations` e documenta os critérios de elegibilidade e intensidade.
+
 Player.get_RelationsAddress, get_RelationsTotal e get_Relations (060004A4–060004A6) usam um descritor D = R32(base + 328). O total é um byte em D + 4. O primeiro registro fica em R32(D) e cada registro ocupa oito bytes.
 
 | Deslocamento | Campo | Token |
