@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace FM09
 {
@@ -53,7 +54,12 @@ namespace FM09
         // null means unsupported for PlayerStaff or outside the editor's list limit.
         public IReadOnlyList<Nation> OtherNationalities
         {
-            get { return player.Dual ? null : PlayerRelations.OtherNationalities(map, player.BaseAddress); }
+            get
+            {
+                var relations = player.Relations;
+                if (relations == null) return null;
+                return relations.OtherNationalities.Select(r => r.Nation).Where(n => n != null).ToList().AsReadOnly();
+            }
         }
         public bool? DeclaredForNation
         {

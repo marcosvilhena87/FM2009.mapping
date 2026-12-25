@@ -262,6 +262,8 @@ namespace FM09
         public uint UID { get { return map.Uid(BaseAddress,Dual); } }
         public short CA { get { return map.Ability(BaseAddress,Dual?"PlayerStaff":"Player"); } }
         public short PA { get { return map.Ability(BaseAddress,Dual?"PlayerStaff":"Player",true); } }
+        // PlayerStaff has no confirmed relation descriptor for its own base.
+        public PlayerRelations Relations { get { return Dual ? null : PlayerRelations.Read(map, BaseAddress); } }
         public PlayerInfo Info { get; private set; }
         public Attributes Attributes { get; private set; }
         public Positions Positions { get; private set; }
