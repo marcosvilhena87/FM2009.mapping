@@ -75,6 +75,7 @@ def decode(ins):
 
 
 offsets, profiles, reads, paths = [], [], [], []
+direct = []
 for i, method in enumerate(m.MethodDef, 1):
     if not method.Rva:
         continue
@@ -88,6 +89,13 @@ for i, method in enumerate(m.MethodDef, 1):
         if name.startswith('ObjectManager.') and str(v).startswith('ObjectManager.Read'):
             paths.append([name, code[j-1], v, code[j+1]])
         if '.get_' in name and str(v).startswith('ProcessManager.Read'):
+            if j>=3 and code[j-3]=='BaseObject.MemoryAddress' and code[j-1] in ('add','sub'):
+                d=code[j-2]
+                if isinstance(d,int):
+                    d=d if code[j-1]=='add' else -d
+                elif 'Offsets.' not in str(d) or code[j-1]!='add':
+                    continue
+                direct.append([f'0x06{i:06X}',name,d,v.split('.')[1]])
             reads.append([f'0x06{i:06X}', name, v, ' '.join(map(str,code[max(0,j-6):j]))])
     if name.startswith('GameVersion.initGameVersion'):
         version = name.split('initGameVersion')[1].replace('_','.')
@@ -121,6 +129,7 @@ for i, method in enumerate(m.MethodDef, 1):
 table('versoes','produto versao FilePrivatePart enum Player Staff PlayerStaff Gamer RightFinancesValue',builds)
 table('offsets','origem campo decimal hexadecimal IL',offsets)
 table('enderecos','versao campo Address BytesToSkip CountLength LenghtAtSecondStep',profiles)
+table('campos','token getter deslocamento leitura_bruta',direct)
 table('leituras','token getter chamada contexto_IL_anterior',reads)
 table('colecoes','origem descritor leitor destino',paths)
 (out/'inventario.md').write_text(f"""# Inventário de FMRTE.exe
@@ -135,6 +144,7 @@ SHA-256 `{digest}`
 | Propriedades | {len(m.Property)} |
 | Eventos | {len(m.Event)} |
 | [Atribuições literais a campos de offsets](offsets.csv) | {len(offsets)} |
+| [Acessos relativos diretos](campos.csv) | {len(direct)} |
 | [Chamadas diretas de leitura em getters](leituras.csv) | {len(reads)} |
 | [Descritores e endereços finais](enderecos.csv) | {len(profiles)} |
 

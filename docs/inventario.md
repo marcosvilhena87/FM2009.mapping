@@ -10,6 +10,7 @@ SHA-256 `0c5ea7866344c3c25c178fe527245d7f37eb791f85fb64f2d6298ed69c0d0666`
 | Propriedades | 1086 |
 | Eventos | 3 |
 | [Atribuições literais a campos de offsets](offsets.csv) | 441 |
+| [Acessos relativos diretos](campos.csv) | 425 |
 | [Chamadas diretas de leitura em getters](leituras.csv) | 513 |
 | [Descritores e endereços finais](enderecos.csv) | 72 |
 
