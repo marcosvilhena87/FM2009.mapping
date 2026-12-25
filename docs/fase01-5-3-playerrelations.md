@@ -49,7 +49,7 @@ O método save (06000AF5) grava Legend (79) quando Value supera 50 e Other (0) n
 
 ## Limites e auditoria de PlayerStaff
 
-- O índice e a enumeração direta preservam valores desconhecidos, entradas repetidas e destinos nulos. Find e os filtros nomeados exigem destino positivo. Nation resolve apenas destinos Country. Pessoas, clubes e equipes ficam disponíveis pelo endereço bruto.
+- O índice e a enumeração direta preservam valores desconhecidos, entradas repetidas e destinos nulos. Find e os filtros nomeados exigem destino positivo. Nation resolve apenas destinos Country. A [Fase 01.5.4](fase01-5-4-resolucao.md) acrescenta a resolução de pessoas, clubes e equipes e preserva o endereço bruto.
 - Descritor nulo ou contagem zero gera coleção vazia. A partir de 100 entradas a leitura devolve null, como em 060004A6. Descritor negativo ou intervalo de entradas inválido gera InvalidDataException. Aritmética verificada pode gerar OverflowException. Erros de leitura são propagados.
 - O construtor de PlayerStaff (06000F91) chama o de Player (06000456). Não foi encontrado override de get_Relations. A base de PlayerStaff é diferente da base ajustada de Player. Staff tem outros getters (06000644–06000646) e usa +144. Nenhuma dessas evidências confirma um deslocamento próprio para PlayerStaff. A API retorna null sem ler a memória desse tipo.
 - Player.Info.OtherNationalities continua retornando uma lista de Nation e usa a mesma cadeia de Player.Relations.
