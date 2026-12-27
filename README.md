@@ -1,5 +1,7 @@
 # Football Manager 2009 — mapeamento de objetos
 
+[Fase 00.1 — Auditoria integral, matriz e plano de reconstrução](docs/auditoria00/README.md)
+
 [Arquitetura](ARQUITETURA.md) · [Inventário](docs/inventario.md) · [Auditoria](docs/auditoria.md) · [Leitor C#](src/Mapping.cs) · [Testes](tests/Check.cs) · [Contratos de jogadores](docs/fase01-6-playercontract.md)
 
 ## Como escolher o perfil
