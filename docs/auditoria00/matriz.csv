@@ -1,0 +1,36 @@
+id,tipos,dominio,estado,fonte,teste,cenario
+09-01,ProcessManager|MemoryAPI|GameProcess,Sessão,ausente,,,Abrir sem processo e recarregar após troca de partida
+09-02,GameVersion|SelectFMVersion|Offsets|MemoryAddress,Perfis e tabelas,parcial,Mapping.cs,Check.cs,Comparar tags e raízes dos dois produtos por parte privada
+09-03,ObjectManager|BaseObject|FMGameData,Coleções e identidade,parcial,Mapping.cs,Check.cs,Comparar quantidade e UID com e sem pessoa híbrida
+09-04,search|serach|filter|shortlist,Pesquisa e listas,ausente,,,Confrontar homônimos filtros e persistência de listas
+09-05,scout|rating_settings,Avaliação e formações,ausente,,,Conferir notas por posição e pesos personalizados
+09-06,wonderkid,Geração de promessas,ausente,,,Comparar limites de probabilidade e atributos resultantes
+09-07,clone_center,Clonagem,ausente,,,Comparar grupos selecionados e invariância da origem
+09-08,massChanges,Edição em massa,ausente,,,Comparar seleção com alteração aplicada e cancelada
+09-09,swap,Trocas,ausente,,,Conferir as duas identidades depois da troca e do cancelamento
+09-10,Actions?Manager|ActionList|ActionResult|FMAction|ActionReturn,Ações,ausente,,,Conferir ordem e falhas parciais de uma lista de ações
+09-11,playerStaff,Dupla carreira,parcial,Player.cs Mapping.cs,PlayerCheck.cs PlayerContractCheck.cs,Comparar endereços próprios e ausência de empréstimo
+09-12,(?<!player)staff|gamer|chairman|coach|RolesAttributes|NonTactical,Comissão e treinador humano,parcial,Mapping.cs RelationTargets.cs,Check.cs PlayerRelationsCheck.cs,Distinguir contratos e perfis de treino
+09-13,contract|clausule|TeamStatus|JobType|^.*[.]Transf(er)?Status$,Vínculos e cláusulas,leitura,PlayerContract.cs Player.cs,PlayerContractCheck.cs,Confrontar salário bônus estados e cláusulas nos três vínculos
+09-14,transfer,Transferências e propostas,parcial,Player.cs PlayerContract.cs,PlayerContractCheck.cs,Separar contrato futuro da lista de propostas e prazos
+09-15,relation,Relações,leitura,PlayerRelations.cs RelationTargets.cs,PlayerRelationsCheck.cs,Verificar destinos ambíguos e referências ausentes
+09-16,retire,Aposentadoria,ausente,,,Conferir tipo data e inclusão na lista
+09-17,prefered|preferred,Movimentos preferidos,ausente,,,Comparar combinações e rótulos visíveis
+09-18,progress|HistoryIO|PlayerIO,Histórico e evolução,ausente,,,Comparar duas datas do mesmo UID e recarga
+09-19,knowledge|languages?_?spoken|[.]Language$,Idiomas e conhecimento,ausente,,,Comparar fluência e conhecimento de nações
+09-20,Attributes$|Positions?$|PlayerPositions|PlayerGeneralPositions,Atributos personalidade e posições,leitura,Player.cs,PlayerCheck.cs,Verificar escalas sinal posições antigas e novas por perfil
+09-21,player|HairColour,Identidade e estado do jogador,parcial,Player.cs PlayerInfo.cs PlayerConversions.cs,PlayerInfoCheck.cs PlayerCheck.cs,Comparar nome idade condição e disponibilidade
+09-22,sponsor|Debt|MoneyLoaned,Patrocínios e dívidas,ausente,,,Comparar parcelas datas e contratos de patrocínio
+09-23,financ,Finanças,parcial,Mapping.cs,Check.cs,Distinguir saldo nulo de ponteiro ausente e rever orçamentos
+09-24,kit|badge,Uniformes e escudos,ausente,,,Comparar cores alternativas e prévia cancelada
+09-25,affiliation|BenefitType,Filiações,ausente,,,Confrontar direção do vínculo e benefícios
+09-26,stadium,Estádio,parcial,Mapping.cs,Check.cs,Comparar capacidade e instalações adicionais
+09-27,club|team,Clube e equipe,parcial,Mapping.cs RelationTargets.cs,Check.cs PlayerRelationsCheck.cs,Confrontar equipe proprietária e elencos de 199 e 200
+09-28,nation|country|city|continent,Geografia,parcial,PlayerGeography.cs Mapping.cs,PlayerInfoCheck.cs Check.cs,Validar cidade país reputação e continente
+09-29,league|standing,Competições,parcial,Mapping.cs,Check.cs,Comparar posição pontos e cadeia interrompida
+09-30,GameCurrencies|Distance|Common,Conversões,parcial,PlayerConversions.cs,PlayerInfoCheck.cs,Conferir datas moedas e unidades com arredondamento
+09-31,config|settings|skin,Preferências,ausente,,,Comparar alteração cancelamento e reinício
+09-32,CSVExporter|serialize,Exportação,ausente,,,Verificar caracteres acentuados e separadores
+09-33,mainWindow|miniFMRTE|[.]App$|WebNote|UpdateItem|windowToolTips,Aplicação e janelas,ausente,,,Reproduzir navegação entre janela principal e mini
+09-34,^FMRTEvWPF,Outros controles WPF,revisar,,,Enumerar eventos e destinos de comandos restantes
+09-35,.*,Infraestrutura residual,revisar,,,Separar dependências auxiliares e código gerado de ações disponíveis
