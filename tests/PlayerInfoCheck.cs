@@ -206,6 +206,11 @@ class PlayerInfoCheck
                     Put(mem,slot,0); Eq("",typeof(PlayerInfo).GetProperty(name).GetValue(info,null));
                 }
                 CheckIdentity(mem,b,dual,info);
+                // CIL 06000FAB e 06000FAC divergem. Fixar endereços sem consultar a tabela.
+                Put(mem,b+(dual?-126:172),-321,2);
+                Put(mem,b+(dual?-124:168),8765,2);
+                Eq((short)-321,info.Jadeness);
+                Eq((short)8765,info.Condition);
                 Put(mem,b+m.Offset(prefix+"Offsets.Condition"),9000,2);
                 Put(mem,b+m.Offset(prefix+"Offsets.Fitness"),8000,2);
                 Eq(dual?null:(object)(short)89,info.GameCondition);
